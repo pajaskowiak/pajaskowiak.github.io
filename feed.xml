@@ -1,5 +1,42 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://pajaskowiak.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://pajaskowiak.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-05T23:51:45+00:00</updated><id>https://pajaskowiak.github.io/feed.xml</id><title type="html">blank</title><subtitle>A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
-</subtitle><entry><title type="html">Foundation Models for Zero-Shot Water Demand</title><link href="https://pajaskowiak.github.io/blog/2026/eniac/" rel="alternate" type="text/html" title="Foundation Models for Zero-Shot Water Demand" /><published>2026-08-10T00:00:00+00:00</published><updated>2026-08-10T00:00:00+00:00</updated><id>https://pajaskowiak.github.io/blog/2026/eniac</id><content type="html" xml:base="https://pajaskowiak.github.io/blog/2026/eniac/"><![CDATA[<style>body {text-align: justify}</style>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://pajaskowiak.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://pajaskowiak.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-18T03:33:36+00:00</updated><id>https://pajaskowiak.github.io/feed.xml</id><title type="html">blank</title><subtitle>A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+</subtitle><entry><title type="html">AUCC is now available on PyPI</title><link href="https://pajaskowiak.github.io/blog/2026/aucc-pypi/" rel="alternate" type="text/html" title="AUCC is now available on PyPI" /><published>2026-12-18T00:00:00+00:00</published><updated>2026-12-18T00:00:00+00:00</updated><id>https://pajaskowiak.github.io/blog/2026/aucc-pypi</id><content type="html" xml:base="https://pajaskowiak.github.io/blog/2026/aucc-pypi/"><![CDATA[<style>body {text-align: justify}</style>
+
+<p>AUCC, the Area Under the (ROC) Curve for Clustering, is now available as an official Python package on <a href="https://pypi.org/project/aucc/">PyPI</a>. It can be installed with a single command:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip <span class="nb">install </span>aucc
+</code></pre></div></div>
+
+<p>AUCC was introduced in our paper <em>The area under the ROC curve as a measure of clustering quality</em>, published in <a href="https://doi.org/10.1007/s10618-022-00829-0">Data Mining and Knowledge Discovery</a> in 2022, together with Ivan G. Costa and Ricardo J. G. B. Campello. The measure evaluates a clustering partition by treating every pair of objects as a binary instance: whether both objects belong to the same cluster, against how close they are in the data space. The area under the resulting ROC curve summarizes how well the partition agrees with the structure of the data. The higher the score, the better the partition, with 1.0 as the maximum and about 0.5 for a random partition.</p>
+
+<p>Using it takes only a few lines, following the same interface as other clustering validation measures in scikit-learn:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">sklearn</span> <span class="kn">import</span> <span class="n">datasets</span>
+<span class="kn">from</span> <span class="n">sklearn.cluster</span> <span class="kn">import</span> <span class="n">KMeans</span>
+<span class="kn">from</span> <span class="n">aucc</span> <span class="kn">import</span> <span class="n">aucc</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">datasets</span><span class="p">.</span><span class="nf">load_iris</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="nc">KMeans</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_init</span><span class="o">=</span><span class="sh">"</span><span class="s">auto</span><span class="sh">"</span><span class="p">).</span><span class="nf">fit_predict</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="nf">aucc</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="sh">"</span><span class="s">euclidean</span><span class="sh">"</span><span class="p">))</span>
+</code></pre></div></div>
+
+<p>Any distance supported by SciPy can be used through the <code class="language-plaintext highlighter-rouge">metric</code> argument. The package is released under the BSD-3-Clause license, and its source code, tests and issue tracker are available on <a href="https://github.com/pajaskowiak/aucc-PyPI">GitHub</a>. Suggestions, bug reports and contributions are very welcome. For R users, AUCC is also implemented in <a href="https://github.com/pajaskowiak/clusterConfusion">clusterConfusion</a>.</p>
+
+<p>If you use AUCC in your research, please cite our paper:</p>
+
+<div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@article</span><span class="p">{</span><span class="nl">jaskowiak2022aucc</span><span class="p">,</span>
+  <span class="na">author</span>  <span class="p">=</span> <span class="s">{Jaskowiak, Pablo A. and Costa, Ivan G. and Campello, Ricardo J. G. B.}</span><span class="p">,</span>
+  <span class="na">title</span>   <span class="p">=</span> <span class="s">{The area under the {ROC} curve as a measure of clustering quality}</span><span class="p">,</span>
+  <span class="na">journal</span> <span class="p">=</span> <span class="s">{Data Mining and Knowledge Discovery}</span><span class="p">,</span>
+  <span class="na">volume</span>  <span class="p">=</span> <span class="s">{36}</span><span class="p">,</span>
+  <span class="na">number</span>  <span class="p">=</span> <span class="s">{3}</span><span class="p">,</span>
+  <span class="na">pages</span>   <span class="p">=</span> <span class="s">{1219--1245}</span><span class="p">,</span>
+  <span class="na">year</span>    <span class="p">=</span> <span class="s">{2022}</span><span class="p">,</span>
+  <span class="na">doi</span>     <span class="p">=</span> <span class="s">{10.1007/s10618-022-00829-0}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The citation is also available through the “Cite this repository” button on the <a href="https://github.com/pajaskowiak/aucc-PyPI">GitHub repository</a>.</p>]]></content><author><name></name></author><category term="research" /><category term="research" /><category term="clustering" /><category term="clustering validation" /><category term="aucc" /><category term="python" /><category term="software" /><summary type="html"><![CDATA[official Python package for the Area Under the (ROC) Curve for Clustering]]></summary></entry><entry><title type="html">Foundation Models for Zero-Shot Water Demand</title><link href="https://pajaskowiak.github.io/blog/2026/eniac/" rel="alternate" type="text/html" title="Foundation Models for Zero-Shot Water Demand" /><published>2026-08-10T00:00:00+00:00</published><updated>2026-08-10T00:00:00+00:00</updated><id>https://pajaskowiak.github.io/blog/2026/eniac</id><content type="html" xml:base="https://pajaskowiak.github.io/blog/2026/eniac/"><![CDATA[<style>body {text-align: justify}</style>
 
 <p>Our paper <em>Benchmarking Foundation Models for Zero-Shot Water Demand Forecasting</em> has been accepted at the Encontro Nacional de Inteligência Artificial e Computacional (ENIAC), which will be held alongside <a href="https://bracis.sbc.org.br/2026/">BRACIS</a> in Cuiabá, Mato Grosso, Brazil, from October 19 to 22.</p>
 
